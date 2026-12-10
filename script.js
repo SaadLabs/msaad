@@ -145,6 +145,11 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     setupRevealItem(card, 'reveal-item', idx * 90);
   });
 
+  // Certifications Cards
+  document.querySelectorAll('.cert-compact-card').forEach(card => {
+    setupRevealItem(card, 'reveal-item', 0);
+  });
+
   // Contact Section elements (choreographed cascade)
   const contactSection = document.querySelector('.contact');
   if (contactSection) {
