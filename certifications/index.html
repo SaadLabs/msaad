@@ -177,7 +177,6 @@
 
     .cert-image-frame {
       width: 100%;
-      min-height: 480px;
       background: #06111f;
       border: 1px solid rgba(100, 255, 218, 0.15);
       border-radius: 8px;
@@ -190,132 +189,12 @@
 
     .cert-full-img {
       width: 100%;
+      max-width: 760px;
       height: auto;
-      max-height: 850px;
+      max-height: 600px;
       object-fit: contain;
       display: block;
       border-radius: 6px;
-    }
-
-    /* Fallback certificate rendering */
-    .cert-preview-card {
-      width: 100%;
-      max-width: 820px;
-      padding: 50px 40px;
-      margin: 30px auto;
-      background: linear-gradient(145deg, #0b1d2e, #071523);
-      border: 2px solid rgba(100, 255, 218, 0.3);
-      border-radius: 12px;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      text-align: center;
-    }
-
-    .cert-preview-card::before {
-      content: '';
-      position: absolute;
-      inset: 10px;
-      border: 1px dashed rgba(100, 255, 218, 0.2);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .cert-badge-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(100, 255, 218, 0.08);
-      border: 1px solid rgba(100, 255, 218, 0.25);
-      border-radius: 50%;
-    }
-
-    .cert-org-name {
-      font-family: var(--mono);
-      font-size: 13px;
-      letter-spacing: 0.2em;
-      color: var(--green);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .cert-award-title {
-      font-size: clamp(22px, 3.5vw, 32px);
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-
-    .cert-recipient-label {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .cert-recipient-name {
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-    }
-
-    .cert-award-text {
-      font-size: 14px;
-      color: #94a3b8;
-      max-width: 580px;
-      margin: 0 auto 24px;
-      line-height: 1.7;
-    }
-
-    .cert-seal-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding-top: 24px;
-      border-top: 1px solid rgba(35, 53, 84, 0.8);
-      margin-top: 20px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .cert-seal-item {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #73847f;
-    }
-
-    .cert-seal-item strong {
-      color: #ccd6f6;
-      display: block;
-      font-size: 12px;
-      margin-top: 2px;
-    }
-
-    .cert-hint-box {
-      margin-top: 20px;
-      background: rgba(100, 255, 218, 0.05);
-      border: 1px dashed rgba(100, 255, 218, 0.3);
-      border-radius: 6px;
-      padding: 12px 18px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: #94a3b8;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cert-hint-box code {
-      color: var(--green);
-      background: rgba(100, 255, 218, 0.1);
-      padding: 2px 6px;
-      border-radius: 3px;
     }
 
     /* Details Grid */
@@ -455,10 +334,6 @@
       .cert-showcase {
         padding: 16px;
       }
-
-      .cert-preview-card {
-        padding: 30px 18px;
-      }
     }
   </style>
 </head>
@@ -512,7 +387,7 @@
             rel="noreferrer" class="cert-action-btn" title="Verify on Coursera">
             Coursera Verification ↗
           </a>
-          <a href="../meta full stack.avif" target="_blank" download="Muhammad_Saad_Meta_Full_Stack_Certificate.png"
+          <a href="../meta full stack.avif" target="_blank" download="Muhammad_Saad_Meta_Full_Stack_Certificate.avif"
             class="cert-action-btn" title="Download certificate image">
             Download ⤓
           </a>
@@ -521,47 +396,7 @@
 
       <div class="cert-image-frame">
         <img src="../meta full stack.avif" alt="Meta Full Stack Developer Certificate — Muhammad Saad"
-          class="cert-full-img" style="display:none;"
-          onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
-          onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
-
-        <!-- High-End Fallback Certificate Rendering -->
-        <div class="cert-preview-card">
-          <div class="cert-badge-icon">
-            <svg viewBox="0 0 24 24" width="38" height="38" fill="#0081FB" role="img" aria-label="Meta">
-              <path
-                d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" />
-            </svg>
-          </div>
-          <div class="cert-org-name">Meta · Coursera Professional Certificate</div>
-          <h2 class="cert-award-title">Meta Full Stack Developer</h2>
-          <div class="cert-recipient-label">Awarded To</div>
-          <div class="cert-recipient-name">Muhammad Saad</div>
-          <p class="cert-award-text">
-            For successfully completing all requirements of the 10-course professional specialization in Full Stack Web
-            Development, spanning React front-end architecture and Python/Django back-end engineering.
-          </p>
-
-          <div class="cert-seal-row">
-            <div class="cert-seal-item">
-              ISSUER
-              <strong>Meta Platforms, Inc.</strong>
-            </div>
-            <div class="cert-seal-item">
-              VERIFICATION
-              <strong>Coursera Verified ID</strong>
-            </div>
-            <div class="cert-seal-item">
-              COMPLETED
-              <strong>Dec 9, 2026</strong>
-            </div>
-          </div>
-
-          <div class="cert-hint-box">
-            <span>📷</span>
-            <span>Certificate image path: <code>meta full stack.png</code> in the root portfolio directory.</span>
-          </div>
-        </div>
+          class="cert-full-img">
       </div>
     </section>
 
@@ -687,17 +522,9 @@
       </aside>
     </div>
 
-    <!-- <div class="cert-footer-nav">
-      <a href="../experience/index.html" class="back-btn">
-        <span>←</span> View Experience Certificate
-      </a>
-      <a href="../projects/geargo.html" class="back-btn">
-        View Selected Projects <span>→</span>
-      </a>
-    </div>
-  </div> -->
+  </div>
 
-    <script src="../script.js"></script>
+  <script src="../script.js"></script>
 </body>
 
 </html>

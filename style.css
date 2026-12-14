@@ -35,11 +35,6 @@ body {
   color: #06100d
 }
 
-/* Utility: image hidden until loaded */
-.img-loading {
-  display: none;
-}
-
 a {
   color: inherit;
   text-decoration: none
@@ -549,49 +544,6 @@ nav a.active {
   display: block;
 }
 
-.cert-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  color: #58716a;
-  padding: 16px;
-  text-align: center;
-  background: linear-gradient(135deg, rgba(13, 32, 28, 0.85), rgba(8, 21, 18, 0.95));
-  border: 1px dashed #27473e;
-  border-radius: 5px;
-  transition: .3s;
-}
-
-.experience-cert:hover .cert-placeholder {
-  border-color: rgba(100, 255, 218, 0.4);
-}
-
-.cert-placeholder svg {
-  color: var(--green);
-  opacity: 0.85;
-  transition: transform .25s ease;
-}
-
-.experience-cert:hover .cert-placeholder svg {
-  transform: scale(1.08);
-  opacity: 1;
-}
-
-.cert-placeholder span {
-  font: 500 12px var(--mono);
-  color: #b7c6c1;
-  letter-spacing: .04em;
-}
-
-.cert-placeholder small {
-  font: 400 10px var(--mono);
-  color: #61736e;
-}
-
 .experience-main .date {
   margin-bottom: 6px;
 }
@@ -742,22 +694,6 @@ nav a.active {
   border-radius: 10px;
 }
 
-.mini-phone-frame .project-placeholder {
-  border: none;
-  background: transparent;
-  padding: 6px 4px;
-  gap: 4px;
-}
-
-.mini-phone-frame .project-placeholder span {
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.mini-phone-frame .project-placeholder small {
-  font-size: 8px;
-}
-
 .project-image-mobile>.project-img {
   width: auto;
   max-width: 80%;
@@ -766,50 +702,6 @@ nav a.active {
   object-fit: contain;
   border-radius: 12px;
   border: 2px solid rgba(100, 255, 218, 0.25);
-}
-
-.project-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  color: #58716a;
-  padding: 16px;
-  text-align: center;
-  background: linear-gradient(135deg, rgba(13, 32, 28, 0.85), rgba(8, 21, 18, 0.95));
-  border: 1px dashed #27473e;
-  border-radius: 5px;
-  transition: border-color .25s ease;
-}
-
-.project-row:hover .project-placeholder,
-.project-image:hover .project-placeholder {
-  border-color: rgba(100, 255, 218, 0.4);
-}
-
-.project-placeholder svg {
-  color: var(--green);
-  opacity: 0.85;
-  transition: opacity .25s ease;
-}
-
-.project-row:hover .project-placeholder svg,
-.project-image:hover .project-placeholder svg {
-  opacity: 1;
-}
-
-.project-placeholder span {
-  font: 500 12px var(--mono);
-  color: #b7c6c1;
-  letter-spacing: .04em;
-}
-
-.project-placeholder small {
-  font: 400 10px var(--mono);
-  color: #61736e;
 }
 
 .project-row:hover .arrow {
@@ -965,43 +857,6 @@ nav a.active {
 
 .cert-compact-card:hover .cert-compact-thumb {
   border-color: var(--green);
-}
-
-.cert-placeholder-compact {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 100%;
-  height: 100%;
-  color: #58716a;
-  background: linear-gradient(135deg, rgba(13, 32, 28, 0.9), rgba(8, 21, 18, 0.95));
-  padding: 6px;
-  text-align: center;
-  border: 1px dashed #27473e;
-  border-radius: 4px;
-  transition: border-color 0.25s ease;
-}
-
-.cert-compact-card:hover .cert-placeholder-compact {
-  border-color: rgba(100, 255, 218, 0.4);
-}
-
-.cert-placeholder-compact svg {
-  color: var(--green);
-  opacity: 0.85;
-  transition: transform 0.2s ease;
-}
-
-.cert-compact-card:hover .cert-placeholder-compact svg {
-  transform: scale(1.1);
-}
-
-.cert-placeholder-compact span {
-  font: 500 10px var(--mono);
-  color: #b7c6c1;
-  letter-spacing: 0.04em;
 }
 
 .cert-compact-info {

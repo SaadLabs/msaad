@@ -250,51 +250,6 @@
       border-radius: 30px;
     }
 
-    .project-large-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 460px;
-      padding: 30px 16px;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(13, 30, 46, 0.7), rgba(8, 20, 34, 0.9));
-      border: 1px dashed rgba(100, 255, 218, 0.3);
-      border-radius: 30px;
-      transition: border-color 0.3s ease;
-    }
-
-    .mobile-phone-frame:hover .project-large-placeholder {
-      border-color: rgba(100, 255, 218, 0.6);
-    }
-
-    .project-large-placeholder svg {
-      color: var(--green);
-      opacity: 0.85;
-      transition: transform 0.3s ease;
-    }
-
-    .mobile-phone-frame:hover .project-large-placeholder svg {
-      transform: scale(1.08);
-      opacity: 1;
-    }
-
-    .project-large-placeholder span {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 500;
-      color: #ccd6f6;
-      letter-spacing: 0.04em;
-    }
-
-    .project-large-placeholder small {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
     .mobile-frame-caption {
       margin-top: 20px;
       font-family: var(--mono);
@@ -467,11 +422,6 @@
         border-radius: 24px;
       }
 
-      .project-large-placeholder {
-        min-height: 380px;
-        border-radius: 24px;
-      }
-
       .project-pagination {
         flex-direction: column;
       }
@@ -542,19 +492,7 @@
       <div class="project-image-frame">
         <div class="mobile-phone-frame">
           <div class="phone-speaker-pill"></div>
-          <img src="../spice&slice.jpeg" alt="Spice &amp; Slice Recipe Application Preview" class="project-full-img"
-            style="display:none;"
-            onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
-            onerror="if(!this.dataset.triedBackup){ this.dataset.triedBackup='true'; this.src='../spice.png'; } else { this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex'; }">
-          <div class="project-large-placeholder">
-            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="3"></rect>
-              <line x1="12" y1="18" x2="12" y2="18.01" stroke-width="2.5" stroke-linecap="round"></line>
-            </svg>
-            <span>Mobile App Screenshot</span>
-            <small>spice&slice.jpeg</small>
-          </div>
+          <img src="../spice&slice.jpeg" alt="Spice &amp; Slice Recipe Application Preview" class="project-full-img">
         </div>
         <div class="mobile-frame-caption">
           <span class="dot"></span>

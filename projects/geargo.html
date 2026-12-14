@@ -214,51 +214,6 @@
       transform: scale(1.01);
     }
 
-    .project-large-placeholder {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 380px;
-      padding: 40px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(13, 30, 46, 0.7), rgba(8, 20, 34, 0.9));
-      border: 1px dashed rgba(100, 255, 218, 0.3);
-      border-radius: 6px;
-      transition: border-color 0.3s ease;
-    }
-
-    .project-showcase:hover .project-large-placeholder {
-      border-color: rgba(100, 255, 218, 0.6);
-    }
-
-    .project-large-placeholder svg {
-      color: var(--green);
-      opacity: 0.85;
-      transition: transform 0.3s ease;
-    }
-
-    .project-showcase:hover .project-large-placeholder svg {
-      transform: scale(1.08);
-      opacity: 1;
-    }
-
-    .project-large-placeholder span {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 500;
-      color: #ccd6f6;
-      letter-spacing: 0.04em;
-    }
-
-    .project-large-placeholder small {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
     .project-details-grid {
       display: grid;
       grid-template-columns: 2fr 1fr;
@@ -464,19 +419,7 @@
       </div>
 
       <div class="project-image-frame">
-        <img src="../geargo.png" alt="GearGo E-Commerce Platform Preview" class="project-full-img" style="display:none;"
-          onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
-          onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
-        <div class="project-large-placeholder">
-          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <polyline points="21 15 16 10 5 21"></polyline>
-          </svg>
-          <span>GearGo Screenshot</span>
-          <small>Place geargo.png in the project root or update img src</small>
-        </div>
+        <img src="../geargo.png" alt="GearGo E-Commerce Platform Preview" class="project-full-img">
       </div>
     </section>
 
