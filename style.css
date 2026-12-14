@@ -935,7 +935,11 @@ nav a.active {
   color: inherit;
   cursor: pointer;
   transition: all 0.25s ease;
-  margin: 18px 0 32px;
+  margin: 16px 0;
+}
+
+.cert-compact-card:last-of-type {
+  margin-bottom: 32px;
 }
 
 .cert-compact-card:hover {

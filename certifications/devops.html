@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muhammad Saad — IBM Applied DevOps Engineering Professional Certificate">
+  <title>IBM Applied DevOps Certificate — Muhammad Saad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .cert-page {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 30px 28px 100px;
+    }
+
+    .cert-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 50px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 10px 18px;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(100, 255, 218, 0.1);
+      transform: translateX(-4px);
+    }
+
+    .cert-header {
+      margin-bottom: 35px;
+    }
+
+    .cert-eyebrow {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    .cert-title {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .cert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .cert-meta .company-tag {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .cert-meta .date-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(100, 255, 218, 0.08);
+      border: 1px solid rgba(100, 255, 218, 0.25);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .cert-description {
+      max-width: 800px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #94a3b8;
+    }
+
+    .cert-showcase {
+      margin: 40px 0;
+      background: #0d1e2e;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 25px 60px -15px rgba(2, 12, 27, 0.7);
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+
+    .cert-showcase:hover {
+      border-color: rgba(100, 255, 218, 0.4);
+    }
+
+    .cert-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(35, 53, 84, 0.7);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cert-toolbar-info {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-toolbar-info span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .cert-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cert-action-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      border: 1px solid rgba(100, 255, 218, 0.4);
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: rgba(100, 255, 218, 0.05);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cert-action-btn:hover {
+      background: rgba(100, 255, 218, 0.15);
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .cert-image-frame {
+      width: 100%;
+      min-height: 480px;
+      background: #06111f;
+      border: 1px solid rgba(100, 255, 218, 0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-full-img {
+      width: 100%;
+      height: auto;
+      max-height: 850px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* Fallback certificate rendering */
+    .cert-preview-card {
+      width: 100%;
+      max-width: 820px;
+      padding: 50px 40px;
+      margin: 30px auto;
+      background: linear-gradient(145deg, #0b1d2e, #071523);
+      border: 2px solid rgba(100, 255, 218, 0.3);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .cert-preview-card::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(100, 255, 218, 0.2);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .cert-badge-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(100, 255, 218, 0.08);
+      border: 1px solid rgba(100, 255, 218, 0.25);
+      border-radius: 50%;
+    }
+
+    .cert-org-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .cert-award-title {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .cert-recipient-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cert-recipient-name {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .cert-award-text {
+      font-size: 14px;
+      color: #94a3b8;
+      max-width: 580px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+
+    .cert-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-top: 24px;
+      border-top: 1px solid rgba(35, 53, 84, 0.8);
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cert-seal-item {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #73847f;
+    }
+
+    .cert-seal-item strong {
+      color: #ccd6f6;
+      display: block;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .cert-hint-box {
+      margin-top: 20px;
+      background: rgba(100, 255, 218, 0.05);
+      border: 1px dashed rgba(100, 255, 218, 0.3);
+      border-radius: 6px;
+      padding: 12px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #94a3b8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cert-hint-box code {
+      color: var(--green);
+      background: rgba(100, 255, 218, 0.1);
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* Details Grid */
+    .cert-details-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .cert-details-block h3 {
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .cert-modules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cert-module-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #0d1e2e;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px 20px;
+      transition: all 0.25s ease;
+    }
+
+    .cert-module-item:hover {
+      border-color: rgba(100, 255, 218, 0.4);
+      transform: translateX(4px);
+    }
+
+    .cert-module-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(100, 255, 218, 0.08);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-module-content h4 {
+      font-size: 15px;
+      color: var(--white);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .cert-module-content p {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cert-sidebar {
+      background: #0d1e2e;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 26px;
+      height: fit-content;
+    }
+
+    .cert-sidebar h4 {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--green);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .cert-sidebar-item {
+      margin-bottom: 22px;
+    }
+
+    .cert-sidebar-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-sidebar-item label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .cert-sidebar-item p {
+      color: #ccd6f6;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .cert-sidebar .tags {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .cert-page {
+        padding: 20px 18px 80px;
+      }
+
+      .cert-details-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .cert-showcase {
+        padding: 16px;
+      }
+
+      .cert-preview-card {
+        padding: 30px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cert-page">
+    <nav class="cert-nav">
+      <a class="logo" href="../index.html#top" aria-label="home">Saad.Dev</a>
+      <a href="../index.html#certifications" class="back-btn"
+        onclick="if(window.history.length > 1){ window.history.back(); return false; }">
+        <span>←</span> Back to Portfolio
+      </a>
+    </nav>
+
+    <header class="cert-header">
+      <div class="cert-eyebrow">
+        <span>05.</span> Verified Credential
+      </div>
+      <h1 class="cert-title">IBM Applied DevOps Engineering Professional Certificate</h1>
+      <div class="cert-meta">
+        <span class="company-tag" style="display:inline-flex; align-items:center; gap:8px;">
+          <svg viewBox="0 0 60 24" width="38" height="15" fill="#1F70C1" role="img" aria-label="IBM">
+            <rect x="0" y="2" width="12" height="2" />
+            <rect x="0" y="6" width="12" height="2" />
+            <rect x="3" y="10" width="6" height="2" />
+            <rect x="3" y="14" width="6" height="2" />
+            <rect x="0" y="18" width="12" height="2" />
+            <rect x="0" y="22" width="12" height="2" />
+            <rect x="15" y="2" width="15" height="2" />
+            <rect x="15" y="6" width="16" height="2" />
+            <rect x="18" y="10" width="12" height="2" />
+            <rect x="18" y="14" width="12" height="2" />
+            <rect x="15" y="18" width="16" height="2" />
+            <rect x="15" y="22" width="15" height="2" />
+            <rect x="34" y="2" width="24" height="2" />
+            <rect x="34" y="6" width="24" height="2" />
+            <rect x="37" y="10" width="18" height="2" />
+            <rect x="37" y="14" width="18" height="2" />
+            <rect x="34" y="18" width="24" height="2" />
+            <rect x="34" y="22" width="24" height="2" />
+          </svg>
+          IBM
+        </span>
+        <span>•</span>
+        <span class="company-tag">Coursera Verified</span>
+        <span>•</span>
+        <span class="date-badge">DEC 14, 2026</span>
+      </div>
+      <p class="cert-description">
+        Comprehensive 9-course professional certificate by IBM covering DevOps practices, Agile &amp; Scrum workflows,
+        Python microservices, Docker, Kubernetes, OpenShift, Serverless architecture, Test-Driven Development (TDD),
+        CI/CD with GitHub Actions &amp; Tekton, application security, and monitoring &amp; observability.
+      </p>
+    </header>
+
+    <section class="cert-showcase">
+      <div class="cert-toolbar">
+        <div class="cert-toolbar-info">
+          <span></span> Official Credential Verified
+        </div>
+        <div class="cert-actions">
+          <a href="../IBM Applied Devops.avif" target="_blank" class="cert-action-btn"
+            title="Open certificate image in new tab">
+            Open Original ↗
+          </a>
+          <a href="https://coursera.org/verify/professional-cert/1S15V4EKO7JF" target="_blank" rel="noreferrer"
+            class="cert-action-btn" title="Verify on Coursera">
+            Coursera Verification ↗
+          </a>
+          <a href="../IBM Applied Devops.avif" target="_blank"
+            download="Muhammad_Saad_IBM_Applied_DevOps_Certificate.png" class="cert-action-btn"
+            title="Download certificate image">
+            Download ⤓
+          </a>
+        </div>
+      </div>
+
+      <div class="cert-image-frame">
+        <img src="../IBM Applied Devops.avif" alt="IBM Applied DevOps Engineering Certificate — Muhammad Saad"
+          class="cert-full-img" style="display:none;"
+          onload="this.style.display='block'; if(this.nextElementSibling) this.nextElementSibling.style.display='none';"
+          onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">
+
+        <!-- High-End Fallback Certificate Rendering -->
+        <div class="cert-preview-card">
+          <div class="cert-badge-icon">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="DevOps">
+              <path
+                d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+            </svg>
+          </div>
+          <div class="cert-org-name">IBM · Coursera Professional Certificate</div>
+          <h2 class="cert-award-title">IBM Applied DevOps Engineering</h2>
+          <div class="cert-recipient-label">Awarded To</div>
+          <div class="cert-recipient-name">Muhammad Saad</div>
+          <p class="cert-award-text">
+            For successfully completing all requirements of the 9-course IBM Applied DevOps Engineering Professional
+            Certificate in containers, cloud-native microservices, CI/CD, security, and observability.
+          </p>
+
+          <div class="cert-seal-row">
+            <div class="cert-seal-item">
+              ISSUER
+              <strong>IBM</strong>
+            </div>
+            <div class="cert-seal-item">
+              VERIFICATION
+              <strong>Coursera Verified ID</strong>
+            </div>
+            <div class="cert-seal-item">
+              COMPLETED
+              <strong>Dec 14, 2026</strong>
+            </div>
+          </div>
+
+          <div class="cert-hint-box">
+            <span>📷</span>
+            <span>Certificate image path: <code>IBM Applied Devops.png</code> in the root portfolio directory.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cert-details-grid">
+      <div class="cert-details-block">
+        <h3>Program Curriculum &amp; Completed Courses</h3>
+        <ul class="cert-modules-list">
+          <li class="cert-module-item">
+            <span class="cert-module-num">01</span>
+            <div class="cert-module-content">
+              <h4>Introduction to DevOps</h4>
+              <p>DevOps culture, shared ownership, continuous delivery mindset, cloud-native fundamentals, and
+                automation principles.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">02</span>
+            <div class="cert-module-content">
+              <h4>Introduction to Agile Development and Scrum</h4>
+              <p>Agile methodology, Scrum ceremonies, user stories, Kanban boards, sprint planning, and iterative
+                delivery.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">03</span>
+            <div class="cert-module-content">
+              <h4>Introduction to Containers w/ Docker, Kubernetes &amp; OpenShift</h4>
+              <p>Containerization with Docker, orchestration with Kubernetes, deployments, scaling, and Red Hat
+                OpenShift workflows.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">04</span>
+            <div class="cert-module-content">
+              <h4>Application Development using Microservices and Serverless</h4>
+              <p>Building RESTful Python microservices, twelve-factor apps, serverless functions, and cloud-native
+                service integration.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">05</span>
+            <div class="cert-module-content">
+              <h4>Introduction to Test and Behavior Driven Development</h4>
+              <p>Writing automated unit and integration tests using TDD and BDD workflows, fixtures, mocking, and
+                coverage analysis.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">06</span>
+            <div class="cert-module-content">
+              <h4>Continuous Integration and Continuous Delivery (CI/CD)</h4>
+              <p>Automated build, test, and deployment pipelines using GitHub Actions and Tekton for rapid, reliable
+                releases.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">07</span>
+            <div class="cert-module-content">
+              <h4>Application Security for Developers and DevOps Professionals</h4>
+              <p>DevSecOps practices, OWASP risk mitigation, dependency scanning, secure coding, and pipeline security
+                checks.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">08</span>
+            <div class="cert-module-content">
+              <h4>Monitoring and Observability for Development and DevOps</h4>
+              <p>Telemetry, structured logging, metrics collection, tracing, alerting, and production service
+                reliability.</p>
+            </div>
+          </li>
+          <li class="cert-module-item">
+            <span class="cert-module-num">09</span>
+            <div class="cert-module-content">
+              <h4>DevOps Capstone Project</h4>
+              <p>End-to-end containerized Python microservice deployed through automated CI/CD, tested with TDD, and
+                monitored in production.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="cert-sidebar">
+        <h4>Credential Metadata</h4>
+        <div class="cert-sidebar-item">
+          <label>Issuing Organization</label>
+          <p>IBM</p>
+        </div>
+        <div class="cert-sidebar-item">
+          <label>Platform</label>
+          <p>Coursera</p>
+        </div>
+        <div class="cert-sidebar-item">
+          <label>Credential Recipient</label>
+          <p>Muhammad Saad</p>
+        </div>
+        <div class="cert-sidebar-item">
+          <label>Credential Status</label>
+          <p>Verified Professional Certificate</p>
+        </div>
+        <div class="cert-sidebar-item">
+          <label>Skills &amp; Technologies</label>
+          <div class="tags">
+            <span>Docker</span>
+            <span>Kubernetes</span>
+            <span>OpenShift</span>
+            <span>CI/CD</span>
+            <span>GitHub Actions</span>
+            <span>Tekton</span>
+            <span>Microservices</span>
+            <span>Serverless</span>
+            <span>Python</span>
+            <span>TDD / BDD</span>
+            <span>Agile &amp; Scrum</span>
+            <span>Observability</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+
+</html>
